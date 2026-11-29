@@ -16,8 +16,8 @@
     },
     { "src": "/", "dest": "/public/index.html" },
     {
-      "src": "/adhamdy1912003",
-      "dest": "/api/adhamdy1912003",
+      "src": "/admin",
+      "dest": "/api/admin",
       "headers": { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" }
     },
     { "src": "/api/(.*)", "dest": "/api/$1" },
