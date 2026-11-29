@@ -1,17 +1,6 @@
 {
-  "name": "gps",
-  "version": "1.0.0",
+  "name": "shoe-store",
   "private": true,
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "express": "^5.3.0"
-  }
+  "version": "1.0.0",
+  "engines": { "node": "20.x" }
 }

@@ -1,23 +1,26 @@
 {
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/adhamdy1912003", "destination": "/api/adhamdy1912003" }
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" },
+    { "src": "public/**", "use": "@vercel/static" }
   ],
-  "headers": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "Permissions-Policy", "value": "geolocation=(self)" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
-      ]
+      "src": "/(.*)",
+      "headers": {
+        "Permissions-Policy": "geolocation=(self)",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
     },
+    { "src": "/", "dest": "/public/index.html" },
     {
-      "source": "/adhamdy1912003",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" }
-      ]
-    }
+      "src": "/adhamdy1912003",
+      "dest": "/api/adhamdy1912003",
+      "headers": { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" }
+    },
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/(.*)", "dest": "/public/$1" }
   ]
 }
